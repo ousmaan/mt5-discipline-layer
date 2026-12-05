@@ -6,17 +6,15 @@ python3 --version
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
-# On non-Windows, skip MetaTrader5 (not available) — tests use FakeBackend.
-python - <<'PY'
-import pathlib, sys
-p = pathlib.Path('pyproject.toml')
-t = p.read_text()
-if sys.platform != 'win32':
-    t = t.replace('  "MetaTrader5>=5.0",\n', '')
-    pathlib.Path('pyproject.windows.toml').write_text(p.read_text())
-    p.write_text(t)
-PY
-python -m pip install -e ".[dev]"
+# On non-Windows, skip MetaTrader5 (not available there) — tests use FakeBackend.
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*|Windows_NT)
+    python -m pip install -e ".[dev]"
+    ;;
+  *)
+    python -m pip install fastapi uvicorn pydantic httpx PyYAML pytest
+    ;;
+esac
 [ -f config/config.yaml ] || cp config/config.example.yaml config/config.yaml
 python - <<'PY'
 import pathlib, secrets
