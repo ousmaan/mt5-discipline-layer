@@ -60,12 +60,16 @@ def source_root() -> Path:
 
 def ensure_import_path():
     """Make signal_tunnel importable whether frozen or running from source."""
-    if getattr(sys, "_MEIPASS", None):
-        # Bundled: signal_tunnel is collected into the bundle; already importable.
-        return
-    root = source_root()
-    if root.is_dir() and str(root) not in sys.path:
-        sys.path.insert(0, str(root))
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        # In frozen mode, add the MEIPASS dir so bundled packages are importable
+        p = Path(meipass)
+        if p.is_dir() and str(p) not in sys.path:
+            sys.path.insert(0, str(p))
+    else:
+        root = source_root()
+        if root.is_dir() and str(root) not in sys.path:
+            sys.path.insert(0, str(root))
 
 
 # ---------------------------------------------------------------------------
