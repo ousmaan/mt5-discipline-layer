@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SIGNAL TUNNEL">
+  <rect width="64" height="64" rx="14" fill="#0B0E11"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#1F1F23" stroke-width="1.5"/>
+  <g stroke-linecap="round">
+    <path d="M21.5 13.5v37" stroke="#26A69A" stroke-width="3"/>
+    <rect x="16" y="24" width="11" height="16" rx="2" fill="#26A69A"/>
+    <path d="M42.5 17.5v33" stroke="#EF5350" stroke-width="3"/>
+    <rect x="37" y="29" width="11" height="14" rx="2" fill="#EF5350"/>
+  </g>
+  <circle cx="49.5" cy="14.5" r="3.5" fill="#2979FF"/>
+</svg>

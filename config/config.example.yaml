@@ -1,0 +1,90 @@
+# Copy to config/config.yaml and edit. Environment variables (ST_*) override these.
+
+env: dev
+mode: live                 # live by default; dry_run only for rehearsals
+
+api:
+  host: 127.0.0.1
+  port: 8787
+  ingest_token: change-me-to-a-long-random-string   # CHANGE THIS before exposing the API
+  rate_limit_per_minute: 240
+
+worker:
+  poll_interval_seconds: 1.0
+  lease_seconds: 60
+  max_attempts: 3
+  backoff_base_seconds: 2.0
+
+mt5:
+  terminal_path: "C:\\Program Files\\MetaTrader 5\\terminal64.exe"
+  login: null              # null = use the terminal's logged-in account
+  password: null
+  server: null
+  timeout_ms: 60000
+
+risk:
+  enabled: true
+  kill_switch: false       # master off switch; rejects everything
+
+  # --- ACCOUNT PROFILE (EXAMPLE — replace with YOUR prop-firm rules) -------------
+  # These numbers mirror a common 6K two-step challenge. They are examples only;
+  # set them from YOUR firm's rulebook before Live trading. Most firms measure
+  # daily/total drawdown from the INITIAL balance and include floating P&L,
+  # commission and swap. Some use a static maximum loss limit, others a trailing
+  # high-water mark — choose values that match your account.
+  account_initial_balance: 6000.0
+  max_daily_drawdown_usd: 300.0    # 5% of the example starting balance
+  max_daily_drawdown_pct: 5.0
+  max_total_drawdown_usd: 600.0    # 10% of the example starting balance
+  max_total_drawdown_pct: 10.0
+  max_daily_loss_usd: 50.0         # stricter self-imposed discipline gate
+  max_profit_target_usd: 480.0     # 8% example phase target
+  halt_at_profit_target: true      # stop trading once the phase target is reached
+  min_trading_days: 5              # progress metric, not a trade restriction
+  consistency_max_day_pct: 0.0     # no consistency rule on this account
+  quick_strike_max_pct: 30.0       # monitored: profit from <30s trades must stay under 30%
+  max_at_a_time_risk_pct: 3.0      # example prop-firm cap; enforced as a discipline guard
+
+  # --- size / exposure ---
+  max_lots_per_trade: 0.5
+  max_total_lots: 1.0
+  max_symbol_lots: 0.0     # 0 = no per-symbol cap
+  max_open_positions: 5         # positions only; aligned with concurrent below
+  max_concurrent_trades: 5      # positions + pending orders
+  max_trades_per_day: 20
+  max_risk_per_trade_usd: 7.0   # SL risk must be <= $7
+  max_daily_risk_usd: 0.0  # cumulative risk budget per day
+  min_free_margin_usd: 100.0
+  max_spread_pips: 0.0     # 0 = disabled
+
+  # --- instruments / time ---
+  allowed_symbols:
+    - EURUSD
+    - USDJPY
+    - XAUUSD
+    - NDX100
+    - SPX500
+  blocked_symbols: []
+  require_sl: true
+  require_tp: false
+  min_rr: 1.5                   # 1:1.5 (e.g. $7 risk -> $10.5 reward)
+  signal_max_age_seconds: 180
+  trading_windows_utc:
+    - "00:00-23:59"
+  news_blackout_utc: []    # add UTC windows if your firm restricts news trading
+  allow_weekend: true      # false if your firm forbids weekend holding
+  min_seconds_between_trades: 0
+  allow_same_symbol_stack: false
+
+  # --- trading discipline ---
+  max_consecutive_losses: 3
+  cooldown_minutes_after_loss_streak: 30
+  risk_multiplier_after_loss: 1.0
+  risk_multiplier_after_two_losses: 1.0
+  wins_to_recover_risk: 2
+  halt_after_daily_loss: true
+  use_risk_multiplier: false    # disabled: other gates are enough
+  initial_risk_multiplier: 1.0
+
+audit_chain: true
+terminal_url: ""           # e.g. https://your-tunnel.trycloudflare.com

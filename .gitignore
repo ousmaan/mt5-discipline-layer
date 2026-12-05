@@ -1,0 +1,35 @@
+# Runtime state / secrets — NEVER commit
+config/config.yaml
+.env
+data/*
+logs/*
+!data/.gitkeep
+!logs/.gitkeep
+tunnel-url.txt
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+!front-end/mt5-UI/dist/
+.coverage
+
+# Node (frontend is built and the prebuilt bundle is tracked on purpose)
+front-end/mt5-UI/node_modules/
+front-end/mt5-UI/.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
