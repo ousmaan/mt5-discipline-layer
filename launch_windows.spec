@@ -1,12 +1,19 @@
 # -*- mode: python ; coding: utf-8 -*-
+from PyInstaller.utils.hooks import collect_all
+
+datas = [('config/config.example.yaml', 'config'), ('front-end/mt5-UI/dist', 'front-end/mt5-UI/dist')]
+binaries = []
+hiddenimports = []
+tmp_ret = collect_all('signal_tunnel')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
 
 a = Analysis(
     ['scripts/launch_windows.py'],
     pathex=[],
-    binaries=[],
-    datas=[('config/config.example.yaml', 'config'), ('front-end/mt5-UI/dist', 'front-end/mt5-UI/dist'), ('signal_tunnel', 'signal_tunnel')],
-    hiddenimports=[],
+    binaries=binaries,
+    datas=datas,
+    hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

@@ -43,6 +43,8 @@ broker. The web terminal is a mobile-first PWA that looks and feels like MT5.
 
 ### Installation (Windows)
 
+#### Option A — Build from source (recommended)
+
 ```powershell
 # 1. Clone the repo
 git clone https://github.com/ousmaan/mt5-discipline-layer.git
@@ -60,6 +62,32 @@ cd mt5-discipline-layer
 # 5. Open the terminal
 #    http://127.0.0.1:8787/
 ```
+
+#### Option B — Standalone Windows executable (one-click, no Python install needed)
+
+A single `launch_windows.exe` bundles Python, the API server, worker, and the web UI
+into one executable. It sets up everything automatically in `%APPDATA%\MT5 Discipline Layer\`.
+
+```powershell
+# 1. Build the executable (requires Python 3.11+, pip, and PyInstaller)
+pip install pyinstaller
+pyinstaller --onefile --console scripts/launch_windows.py `
+    --add-data "config/config.example.yaml;config" `
+    --add-data "front-end/mt5-UI/dist;front-end/mt5-UI/dist" `
+    --collect-all signal_tunnel `
+    --name launch_windows --clean
+
+# 2. Run it — config is generated, server+worker start, browser opens
+.\dist\launch_windows.exe
+
+# 3. Stop when done
+.\dist\launch_windows.exe --stop
+#   (or press Ctrl+C in the running window)
+```
+
+**What happens on first run:** The exe generates a random ingest token, copies the React UI bundle,
+starts the API server and MT5 worker in background threads, and opens `http://127.0.0.1:8787/`
+in your default browser. Subsequent runs reuse the same config and data directory.
 
 ### First run: dry-run rehearsal
 
