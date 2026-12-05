@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
-Write-Host '== Signal//Tunnel setup ==' -ForegroundColor Cyan
+Write-Host '== MT5 Discipline Layer setup ==' -ForegroundColor Cyan
 
 $python = Get-Command python -ErrorAction SilentlyContinue
 if (-not $python) { throw 'Python 3.11+ is required. Install from https://python.org and re-run.' }

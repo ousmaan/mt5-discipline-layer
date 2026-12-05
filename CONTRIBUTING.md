@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Signal//Tunnel.
+Thanks for helping improve MT5 Discipline Layer.
 
 ## Development setup
 

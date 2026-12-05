@@ -1,12 +1,13 @@
-# Signal//Tunnel
+# MT5 Discipline Layer
 
-**Manual signals in one place. Risk checks in the middle. MT5 execution somewhere else.**
+**Composable risk rules & discipline enforcement for MetaTrader 5.**
 
-Signal//Tunnel is a small, self-hosted bridge that lets a trader send orders from
-a phone/browser (Country A) to a MetaTrader 5 terminal on another machine
-(Country B). Every signal goes through a durable queue and a composable risk
-engine before it reaches the broker. The web terminal is a mobile-first PWA that
-looks and feels like MT5.
+MT5 Discipline Layer is a self-hosted bridge that lets a trader send manual
+signals from a phone/browser to a MetaTrader 5 terminal, with a full composable
+risk engine between. Every signal passes through 25+ rules — daily loss,
+drawdown, max risk per trade, min R:R, symbol allow-list, kill switch, cooldowns
+— before any order reaches the broker. The web terminal is a mobile-first PWA
+that looks and feels like MT5.
 
 > **This is infrastructure, not a signal service.** It does not predict markets
 > and it does not guarantee prop-firm compliance. You own every order it places.
@@ -15,15 +16,11 @@ looks and feels like MT5.
 
 ## Highlights
 
-- **Localhost by default** — `http://127.0.0.1:8787/`. Nothing leaves your PC
-  until you explicitly enable a tunnel.
-- **Optional remote access** — private Tailscale URL (recommended), public
-  Tailscale Funnel, or a Cloudflare tunnel. One script each, nothing automatic.
-- **Durable queue** — SQLite WAL, lease-based claiming, retry with backoff and
-  dead-letter. A restart does not lose a signal.
-- **Risk engine** — per-trade risk, volume, exposure, concurrency, daily loss,
-  drawdown, R:R, cooldowns, symbol allow-list, kill switch. Each decision is
-  recorded in a hash-chained audit log.
+- **Localhost by default** — `http://127.0.0.1:8787/`. No remote exposure until
+  you explicitly enable a tunnel.
+- **Composable risk engine** — 25+ rules: daily loss, max total drawdown, per-trade
+  risk, min R:R, max lots, symbol allow-list, kill switch, cooldowns, discipline
+  multiplier disabled. Each decision is recorded in a hash-chained audit log.
 - **Official MT5 Python API** — real orders against the terminal you are logged
   into. `dry_run` mode rehearses everything without sending.
 - **Modern terminal UI** — live balance/equity/positions, chart trading, SL/TP
@@ -36,7 +33,7 @@ looks and feels like MT5.
 ## Architecture (30-second version)
 
 ```
- Country A (phone / second PC)
+ Country A (phone / laptop browser)
    browser → PWA terminal ──token──┐
                                    │ HTTPS (optional tunnel)
  Country B (this machine)          ▼

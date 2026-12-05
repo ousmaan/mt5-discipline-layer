@@ -1,6 +1,6 @@
 {
-  "name": "SIGNAL//TUNNEL — MT5 Terminal",
-  "short_name": "SIGNAL//TUNNEL",
+  "name": "MT5 Discipline Layer — MT5 Terminal",
+  "short_name": "MT5 Discipline Layer",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
